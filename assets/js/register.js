@@ -28,4 +28,28 @@ function renderRegister(root) {
       <input class="input" name="phone" placeholder="+7-912-345-67-89">
       <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
     </form>`;
+
+  document.getElementById('reg-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const data = {
+      lastName: f.lastName.value.trim(),
+      firstName: f.firstName.value.trim(),
+      middleName: f.middleName.value.trim(),
+      dob: f.dob.value,
+      docType: f.docType.value,
+      docSeries: f.docSeries.value.trim(),
+      docNumber: f.docNumber.value.trim(),
+      address: f.address.value.trim(),
+      email: f.email.value.trim(),
+      phone: f.phone.value.trim()
+    };
+    if (!data.lastName || !data.firstName || !data.email || !data.phone) {
+      alert('Заполните обязательные поля: фамилия, имя, почта, телефон');
+      return;
+    }
+    saveReader(data);
+    alert('Читатель зарегистрирован: ' + data.lastName + ' ' + data.firstName);
+    f.reset();
+  });
 }

@@ -13,7 +13,7 @@
   document.getElementById('app').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h1>Управление книгами</h1>
-      <button class="btn btn-primary">+ Добавить книгу</button>
+      <button class="btn btn-primary" id="add-book">+ Добавить книгу</button>
     </div>
     <table>
       <tr><th>Название</th><th>Автор</th><th>Жанр</th><th>Год</th><th>Статус</th><th>Действия</th></tr>
@@ -23,6 +23,14 @@
         <td><a href="#" style="color:#1A56DB">✎</a> &nbsp; <a href="#" style="color:#DC2626">🗑</a></td>
       </tr>`).join('')}
     </table>`;
+  document.getElementById('add-book').addEventListener('click', () => {
+    const title = prompt('Название книги:');
+    if (!title) return;
+    const author = prompt('Автор:') || '—';
+    BOOKS.push({ id: Date.now(), title, author, genre:'—', year:new Date().getFullYear(),
+                  age:'16+', available:true, cover:'https://picsum.photos/200/300', desc:'' });
+    location.reload();
+  });
 </script>
 </body>
 </html>
