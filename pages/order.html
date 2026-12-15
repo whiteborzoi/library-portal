@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Заказ — Библиотека</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<script src="../assets/js/common.js"></script>
+<script src="../data/orders.js"></script>
+<script>
+  renderLayout('orders');
+  document.getElementById('app').innerHTML = `
+    <h1>Заказ №236435</h1>
+    <div class="card" style="flex-direction:column;max-width:700px">
+      <h2>Библиотека</h2>
+      <label class="input-label">Адрес</label>
+      <input class="input" value="ул. Юности, д. 9" readonly>
+      <table style="margin-top:16px">
+        <tr><td>Статус</td><td><span class="badge badge-success">В наличии</span></td></tr>
+        <tr><td>Читатель</td><td>Рех Александр Романович</td></tr>
+        <tr><td>Срок выдачи</td><td>до 19.06.2025</td></tr>
+        <tr><td>Срок возврата</td><td>до 20.07.2025</td></tr>
+        <tr><td>Количество книг</td><td>3</td></tr>
+      </table>
+      <div style="margin-top:16px;display:flex;gap:12px">
+        <button class="btn btn-secondary">Посмотреть заказ</button>
+        <button class="btn btn-primary">Заказать</button>
+      </div>
+    </div>`;
+</script>
+</body>
+</html>

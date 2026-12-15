@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Кабинет читателя — Библиотека</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<script src="../assets/js/common.js"></script>
+<script src="../data/orders.js"></script>
+<script>
+  renderLayout('reader');
+  document.getElementById('app').innerHTML = `
+    <h1>Личный кабинет</h1>
+    <div class="card" style="flex-direction:column;max-width:700px">
+      <h2>Иванов Иван Иванович</h2>
+      <p>Паспорт РФ · 4501 123456 · г. Москва, ул. Юности, д. 9</p>
+      <p>Email: ivanov@mail.ru · Тел: +7-912-345-67-89</p>
+      <h2 style="margin-top:16px">Мои заказы</h2>
+      <table>
+        <tr><th>№</th><th>Статус</th><th>Срок выдачи</th><th>Срок возврата</th></tr>
+        ${ORDERS.slice(0,2).map(o=>`<tr><td>${o.id}</td>
+          <td><span class="badge ${o.status==='В наличии'?'badge-success':'badge-neutral'}">${o.status}</span></td>
+          <td>${o.issued}</td><td>${o.due}</td></tr>`).join('')}
+      </table>
+    </div>`;
+</script>
+</body>
+</html>

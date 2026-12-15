@@ -1,10 +1,12 @@
 function renderLayout(active) {
+  const inPages = location.pathname.includes('/pages/');
+  const prefix = inPages ? '../' : '';
   const nav = [
-    { href: 'index.html', id: 'catalog', label: 'Каталог' },
-    { href: 'pages/orders.html', id: 'orders', label: 'Заказы' },
-    { href: 'pages/reader.html', id: 'reader', label: 'Кабинет читателя' },
-    { href: 'pages/books.html', id: 'books', label: 'Книги (склад)' },
-    { href: 'pages/reports.html', id: 'reports', label: 'Отчёты' },
+    { href: prefix + 'index.html',          id: 'catalog', label: 'Каталог' },
+    { href: prefix + 'pages/orders.html',   id: 'orders',  label: 'Заказы' },
+    { href: prefix + 'pages/reader.html',   id: 'reader',  label: 'Кабинет читателя' },
+    { href: prefix + 'pages/books.html',    id: 'books',   label: 'Книги (склад)' },
+    { href: prefix + 'pages/reports.html',  id: 'reports', label: 'Отчёты' },
   ];
   document.body.innerHTML = `
     <div class="layout">

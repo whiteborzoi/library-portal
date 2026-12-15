@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Заказы — Библиотека</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<script src="../assets/js/common.js"></script>
+<script src="../data/orders.js"></script>
+<script>
+  renderLayout('orders');
+  document.getElementById('app').innerHTML = `
+    <h1>Заказы</h1>
+    <table>
+      <tr><th>№</th><th>Читатель</th><th>Библиотека</th><th>Статус</th><th>Срок выдачи</th><th>Действия</th></tr>
+      ${ORDERS.map(o => `<tr>
+        <td>${o.id}</td><td>${o.reader}</td><td>${o.library}</td>
+        <td><span class="badge ${o.status==='В наличии'?'badge-success':o.status==='Отказ'?'badge-error':'badge-neutral'}">${o.status}</span></td>
+        <td>${o.issued}</td>
+        <td><button class="btn btn-primary" style="padding:6px 14px;font-size:12px">Выдать</button></td>
+      </tr>`).join('')}
+    </table>`;
+</script>
+</body>
+</html>

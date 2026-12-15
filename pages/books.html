@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Книги — Библиотека</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<script src="../assets/js/common.js"></script>
+<script src="../data/books.js"></script>
+<script>
+  renderLayout('books');
+  document.getElementById('app').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1>Управление книгами</h1>
+      <button class="btn btn-primary">+ Добавить книгу</button>
+    </div>
+    <table>
+      <tr><th>Название</th><th>Автор</th><th>Жанр</th><th>Год</th><th>Статус</th><th>Действия</th></tr>
+      ${BOOKS.map(b => `<tr>
+        <td>${b.title}</td><td>${b.author}</td><td>${b.genre}</td><td>${b.year}</td>
+        <td><span class="badge ${b.available?'badge-success':'badge-error'}">${b.available?'В наличии':'Нет'}</span></td>
+        <td><a href="#" style="color:#1A56DB">✎</a> &nbsp; <a href="#" style="color:#DC2626">🗑</a></td>
+      </tr>`).join('')}
+    </table>`;
+</script>
+</body>
+</html>
